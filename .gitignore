@@ -221,3 +221,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Serendib Sense datasets
+/data/**/*.csv
+/data/**/*.parquet
+
+# Trained model artifacts
+/models/**/*.joblib
+/models/**/*.pkl
+/models/**/*.pt
+/models/**/*.safetensors
+
+# Environment variables
+.env

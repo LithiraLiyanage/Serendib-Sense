@@ -1,0 +1,105 @@
+{
+    "model": "Logistic Regression",
+    "evaluation_split": "test",
+    "label_source": "rating",
+    "test_records": 2423,
+    "accuracy": 0.8105654147750723,
+    "balanced_accuracy": 0.6601167349600966,
+    "macro_f1": 0.641908929506516,
+    "weighted_f1": 0.8195855341996061,
+    "correct_predictions": 1964,
+    "incorrect_predictions": 459,
+    "baseline": {
+        "accuracy": 0.7952950887329756,
+        "macro_f1": 0.2953256704980843
+    },
+    "classification_report": {
+        "negative": {
+            "precision": 0.5706521739130435,
+            "recall": 0.6140350877192983,
+            "f1-score": 0.5915492957746479,
+            "support": 171.0
+        },
+        "neutral": {
+            "precision": 0.38480392156862747,
+            "recall": 0.48307692307692307,
+            "f1-score": 0.42837653478854026,
+            "support": 325.0
+        },
+        "positive": {
+            "precision": 0.9295466957946478,
+            "recall": 0.8832381940840685,
+            "f1-score": 0.9058009579563597,
+            "support": 1927.0
+        },
+        "accuracy": 0.8105654147750723,
+        "macro avg": {
+            "precision": 0.6283342637587729,
+            "recall": 0.6601167349600966,
+            "f1-score": 0.641908929506516,
+            "support": 2423.0
+        },
+        "weighted avg": {
+            "precision": 0.8311511675795381,
+            "recall": 0.8105654147750723,
+            "f1-score": 0.8195855341996061,
+            "support": 2423.0
+        }
+    },
+    "confusion_matrix": {
+        "labels": [
+            "negative",
+            "neutral",
+            "positive"
+        ],
+        "matrix": [
+            [
+                105,
+                56,
+                10
+            ],
+            [
+                49,
+                157,
+                119
+            ],
+            [
+                30,
+                195,
+                1702
+            ]
+        ]
+    },
+    "error_summary": [
+        {
+            "sentiment": "positive",
+            "predicted_sentiment": "neutral",
+            "count": 195
+        },
+        {
+            "sentiment": "neutral",
+            "predicted_sentiment": "positive",
+            "count": 119
+        },
+        {
+            "sentiment": "negative",
+            "predicted_sentiment": "neutral",
+            "count": 56
+        },
+        {
+            "sentiment": "neutral",
+            "predicted_sentiment": "negative",
+            "count": 49
+        },
+        {
+            "sentiment": "positive",
+            "predicted_sentiment": "negative",
+            "count": 30
+        },
+        {
+            "sentiment": "negative",
+            "predicted_sentiment": "positive",
+            "count": 10
+        }
+    ]
+}

@@ -9,6 +9,9 @@ import {
   MessageSquare,
   Sparkles,
   ChevronRight,
+  Layers,
+  Cpu,
+  BarChart3,
 } from 'lucide-react'
 
 import {
@@ -21,6 +24,8 @@ import {
   ResponsiveContainer,
   Legend,
 } from 'recharts'
+
+import AdvancedPages, { type AdvancedPage } from './AdvancedPages'
 
 const API = 'http://127.0.0.1:8000'
 
@@ -95,9 +100,9 @@ async function api<T>(
 }
 
 function App() {
-  const [page, setPage] = useState<'dashboard' | 'analyzer'>(
-    'dashboard',
-  )
+  const [page, setPage] = useState<
+    'dashboard' | 'analyzer' | AdvancedPage
+  >('dashboard')
 
   const [health, setHealth] = useState<Health | null>(null)
   const [report, setReport] = useState<ResearchReport | null>(null)
@@ -186,23 +191,24 @@ function App() {
         <div className="nav-label">WORKSPACE</div>
 
         <nav>
-          <button
-            className={`nav-item ${page === 'dashboard' ? 'active' : ''}`}
-            onClick={() => setPage('dashboard')}
-          >
-            <LayoutDashboard size={19} />
-            Dashboard
-            <ChevronRight size={15} className="nav-arrow" />
-          </button>
-
-          <button
-            className={`nav-item ${page === 'analyzer' ? 'active' : ''}`}
-            onClick={() => setPage('analyzer')}
-          >
-            <MessageSquare size={19} />
-            AI Analyzer
-            <ChevronRight size={15} className="nav-arrow" />
-          </button>
+          {([
+            { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+            { id: 'analyzer', label: 'AI Analyzer', icon: MessageSquare },
+            { id: 'batch', label: 'Batch Analysis', icon: Layers },
+            { id: 'explain', label: 'Explainable AI', icon: BrainCircuit },
+            { id: 'research', label: 'Research Lab', icon: BarChart3 },
+            { id: 'models', label: 'Model Management', icon: Cpu },
+          ] as const).map(({ id, label, icon: Icon }) => (
+            <button
+              key={id}
+              className={`nav-item ${page === id ? 'active' : ''}`}
+              onClick={() => setPage(id)}
+            >
+              <Icon size={19} />
+              {label}
+              <ChevronRight size={15} className="nav-arrow" />
+            </button>
+          ))}
         </nav>
 
         <div className="sidebar-bottom">
@@ -225,7 +231,14 @@ function App() {
           <div className="breadcrumb">
             Workspace <ChevronRight size={14} />
             <span>
-              {page === 'dashboard' ? 'Overview' : 'AI Analyzer'}
+              {{
+                dashboard: 'Overview',
+                analyzer: 'AI Analyzer',
+                batch: 'Batch Analysis',
+                explain: 'Explainable AI',
+                research: 'Research Lab',
+                models: 'Model Management',
+              }[page]}
             </span>
           </div>
 
@@ -538,6 +551,16 @@ function App() {
                 </section>
               </div>
             </>
+          )}
+          {page !== 'dashboard' && page !== 'analyzer' && (
+            <AdvancedPages
+              page={page}
+              onChoose={(selectedModel) => {
+                setModel(selectedModel)
+                setResult(null)
+                setPage('analyzer')
+              }}
+            />
           )}
         </main>
       </div>

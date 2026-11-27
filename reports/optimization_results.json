@@ -1,0 +1,47 @@
+{
+    "evaluation_split": "validation",
+    "label_source": "rating",
+    "selection_metric": "macro_f1",
+    "best_experiment": "EXP-03 Word + Character",
+    "baseline_macro_f1": 0.6586883801709696,
+    "best_macro_f1": 0.665303786786798,
+    "improvement": 0.006615406615828379,
+    "experiments": [
+        {
+            "experiment": "EXP-01 Baseline",
+            "accuracy": 0.8199834847233691,
+            "macro_f1": 0.6586883801709696,
+            "negative_f1": 0.6089385474860335,
+            "neutral_f1": 0.4576976421636616,
+            "positive_f1": 0.9094289508632138,
+            "training_seconds": null
+        },
+        {
+            "experiment": "EXP-02 Word Trigrams",
+            "accuracy": 0.8142031379025598,
+            "macro_f1": 0.6517109821938455,
+            "negative_f1": 0.6106442577030813,
+            "neutral_f1": 0.43949930458970793,
+            "positive_f1": 0.9049893842887473,
+            "training_seconds": 8.35767499999929
+        },
+        {
+            "experiment": "EXP-03 Word + Character",
+            "accuracy": 0.8216350123864574,
+            "macro_f1": 0.665303786786798,
+            "negative_f1": 0.6197183098591549,
+            "neutral_f1": 0.4659400544959128,
+            "positive_f1": 0.9102529960053263,
+            "training_seconds": 22.38360289999764
+        },
+        {
+            "experiment": "EXP-04 Regularized Hybrid",
+            "accuracy": 0.8104872006606111,
+            "macro_f1": 0.660815099274777,
+            "negative_f1": 0.6187845303867403,
+            "neutral_f1": 0.46134020618556704,
+            "positive_f1": 0.9023205612520238,
+            "training_seconds": 27.811932499997056
+        }
+    ]
+}

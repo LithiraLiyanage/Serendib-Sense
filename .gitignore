@@ -232,5 +232,14 @@ __marimo__/
 /models/**/*.pt
 /models/**/*.safetensors
 
+
 # Environment variables
 .env
+
+# Transformer model artifacts
+/models/transformer/
+/models/*.zip
+/models/**/*.safetensors
+
+# Jupyter checkpoints
+.ipynb_checkpoints/

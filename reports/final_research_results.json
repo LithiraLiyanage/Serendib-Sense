@@ -1,0 +1,187 @@
+{
+    "evaluation_split": "test",
+    "label_source": "rating",
+    "test_records": 2423,
+    "test_id_fingerprint": "8556ca3ff48ae12fc9c3c1f0f33ac0ef4dc55ff7b041613a97f04ded40712548",
+    "model_selection_metric": "validation_macro_f1",
+    "device": "cpu",
+    "transformer_batch_size": 8,
+    "labels": [
+        "negative",
+        "neutral",
+        "positive"
+    ],
+    "models": {
+        "Logistic Regression": {
+            "accuracy": 0.8105654147750723,
+            "balanced_accuracy": 0.6601167349600966,
+            "macro_f1": 0.641908929506516,
+            "weighted_f1": 0.8195855341996061,
+            "classification_report": {
+                "negative": {
+                    "precision": 0.5706521739130435,
+                    "recall": 0.6140350877192983,
+                    "f1-score": 0.5915492957746479,
+                    "support": 171.0
+                },
+                "neutral": {
+                    "precision": 0.38480392156862747,
+                    "recall": 0.48307692307692307,
+                    "f1-score": 0.42837653478854026,
+                    "support": 325.0
+                },
+                "positive": {
+                    "precision": 0.9295466957946478,
+                    "recall": 0.8832381940840685,
+                    "f1-score": 0.9058009579563597,
+                    "support": 1927.0
+                },
+                "accuracy": 0.8105654147750723,
+                "macro avg": {
+                    "precision": 0.6283342637587729,
+                    "recall": 0.6601167349600966,
+                    "f1-score": 0.641908929506516,
+                    "support": 2423.0
+                },
+                "weighted avg": {
+                    "precision": 0.8311511675795381,
+                    "recall": 0.8105654147750723,
+                    "f1-score": 0.8195855341996061,
+                    "support": 2423.0
+                }
+            },
+            "confusion_matrix": [
+                [
+                    105,
+                    56,
+                    10
+                ],
+                [
+                    49,
+                    157,
+                    119
+                ],
+                [
+                    30,
+                    195,
+                    1702
+                ]
+            ],
+            "prediction_seconds": 0.6320563000008406
+        },
+        "Optimized Hybrid": {
+            "accuracy": 0.8113908378043747,
+            "balanced_accuracy": 0.6780130203001861,
+            "macro_f1": 0.6540052863689892,
+            "weighted_f1": 0.8217661112415425,
+            "classification_report": {
+                "negative": {
+                    "precision": 0.5894736842105263,
+                    "recall": 0.6549707602339181,
+                    "f1-score": 0.6204986149584487,
+                    "support": 171.0
+                },
+                "neutral": {
+                    "precision": 0.38717339667458434,
+                    "recall": 0.5015384615384615,
+                    "f1-score": 0.43699731903485256,
+                    "support": 325.0
+                },
+                "positive": {
+                    "precision": 0.9332229580573952,
+                    "recall": 0.8775298391281785,
+                    "f1-score": 0.9045199251136667,
+                    "support": 1927.0
+                },
+                "accuracy": 0.8113908378043747,
+                "macro avg": {
+                    "precision": 0.6366233463141686,
+                    "recall": 0.6780130203001861,
+                    "f1-score": 0.6540052863689892,
+                    "support": 2423.0
+                },
+                "weighted avg": {
+                    "precision": 0.8357210045793811,
+                    "recall": 0.8113908378043747,
+                    "f1-score": 0.8217661112415425,
+                    "support": 2423.0
+                }
+            },
+            "confusion_matrix": [
+                [
+                    112,
+                    52,
+                    7
+                ],
+                [
+                    48,
+                    163,
+                    114
+                ],
+                [
+                    30,
+                    206,
+                    1691
+                ]
+            ],
+            "prediction_seconds": 2.356397699997615
+        },
+        "DistilBERT": {
+            "accuracy": 0.8675196037969459,
+            "balanced_accuracy": 0.708785743360348,
+            "macro_f1": 0.7202910538851316,
+            "weighted_f1": 0.8649190731524486,
+            "classification_report": {
+                "negative": {
+                    "precision": 0.7421383647798742,
+                    "recall": 0.6900584795321637,
+                    "f1-score": 0.7151515151515152,
+                    "support": 171.0
+                },
+                "neutral": {
+                    "precision": 0.5264900662251656,
+                    "recall": 0.48923076923076925,
+                    "f1-score": 0.507177033492823,
+                    "support": 325.0
+                },
+                "positive": {
+                    "precision": 0.9301732925586137,
+                    "recall": 0.9470679813181111,
+                    "f1-score": 0.9385446130110568,
+                    "support": 1927.0
+                },
+                "accuracy": 0.8675196037969459,
+                "macro avg": {
+                    "precision": 0.7329339078545511,
+                    "recall": 0.708785743360348,
+                    "f1-score": 0.7202910538851316,
+                    "support": 2423.0
+                },
+                "weighted avg": {
+                    "precision": 0.8627564451758094,
+                    "recall": 0.8675196037969459,
+                    "f1-score": 0.8649190731524486,
+                    "support": 2423.0
+                }
+            },
+            "confusion_matrix": [
+                [
+                    118,
+                    47,
+                    6
+                ],
+                [
+                    35,
+                    159,
+                    131
+                ],
+                [
+                    6,
+                    96,
+                    1825
+                ]
+            ],
+            "prediction_seconds": 650.1806385000018
+        }
+    }
+}

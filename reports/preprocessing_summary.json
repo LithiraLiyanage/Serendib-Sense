@@ -1,0 +1,13 @@
+{
+    "original_records": 16156,
+    "processed_records": 16148,
+    "invalid_records_removed": 0,
+    "conflicting_records_removed": 2,
+    "duplicate_records_removed": 6,
+    "label_source": "rating",
+    "sentiment_distribution": {
+        "positive": 12840,
+        "neutral": 2164,
+        "negative": 1144
+    }
+}

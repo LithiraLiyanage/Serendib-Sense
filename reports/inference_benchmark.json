@@ -1,0 +1,29 @@
+{
+  "measurement": "in-process FastAPI TestClient; no network latency",
+  "device": "cpu",
+  "platform": "Windows",
+  "python_version": "3.13.15",
+  "models": {
+    "logistic_regression": {
+      "first_request_ms": 1025.824,
+      "warm_mean_ms": 12.644,
+      "warm_median_ms": 12.452,
+      "warm_p95_ms": 14.742,
+      "warm_requests": 10
+    },
+    "optimized_hybrid": {
+      "first_request_ms": 893.951,
+      "warm_mean_ms": 34.922,
+      "warm_median_ms": 31.531,
+      "warm_p95_ms": 70.021,
+      "warm_requests": 10
+    },
+    "distilbert": {
+      "first_request_ms": 101605.916,
+      "warm_mean_ms": 78.433,
+      "warm_median_ms": 73.63,
+      "warm_p95_ms": 131.56,
+      "warm_requests": 10
+    }
+  }
+}

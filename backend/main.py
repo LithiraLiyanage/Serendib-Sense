@@ -15,7 +15,9 @@ from pydantic import BaseModel, Field, StringConstraints
 
 from src.preprocess import clean_text
 
-from src.transformer_predict import predict_batch
+def predict_batch(reviews):
+    from src.transformer_predict import predict_batch as transformer_predict
+    return transformer_predict(reviews)
 
 from src.explain import explain_review, load_model
 

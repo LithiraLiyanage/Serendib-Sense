@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import {
   Activity,
   ArrowRight,
@@ -14,18 +14,10 @@ import {
   BarChart3,
 } from 'lucide-react'
 
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  Legend,
-} from 'recharts'
+import type { AdvancedPage } from './AdvancedPages'
 
-import AdvancedPages, { type AdvancedPage } from './AdvancedPages'
+const AdvancedPages = lazy(() => import('./AdvancedPages'))
+const PerformanceChart = lazy(() => import('./PerformanceChart'))
 
 const API = 'http://127.0.0.1:8000'
 
@@ -354,50 +346,9 @@ function App() {
                 )}
 
                 {chartData.length > 0 ? (
-                  <div className="chart-container">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart
-                        data={chartData}
-                        margin={{ top: 15, right: 15, left: 0, bottom: 15 }}
-                      >
-                        <CartesianGrid
-                          stroke="#233638"
-                          strokeDasharray="3 3"
-                          vertical={false}
-                        />
-                        <XAxis
-                          dataKey="name"
-                          tick={{ fill: '#9bb1b2', fontSize: 11 }}
-                          axisLine={false}
-                          tickLine={false}
-                        />
-                        <YAxis
-                          domain={[0, 100]}
-                          tick={{ fill: '#9bb1b2', fontSize: 11 }}
-                          tickFormatter={(value) => `${value}%`}
-                        />
-                        <Tooltip
-                          cursor={{ fill: '#203637' }}
-                          contentStyle={{
-                            background: '#132528',
-                            border: '1px solid #345457',
-                            borderRadius: 10,
-                          }}
-                        />
-                        <Legend />
-                        <Bar
-                          dataKey="Accuracy"
-                          fill="#2dd4bf"
-                          radius={[6, 6, 0, 0]}
-                        />
-                        <Bar
-                          dataKey="Macro F1"
-                          fill="#818cf8"
-                          radius={[6, 6, 0, 0]}
-                        />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  </div>
+                  <Suspense fallback={<div className="chart-container"><p>Loading performance chart...</p></div>}>
+                    <PerformanceChart data={chartData} />
+                  </Suspense>
                 ) : (
                   !researchError && <p>Loading research results...</p>
                 )}
@@ -553,14 +504,16 @@ function App() {
             </>
           )}
           {page !== 'dashboard' && page !== 'analyzer' && (
-            <AdvancedPages
-              page={page}
-              onChoose={(selectedModel) => {
-                setModel(selectedModel)
-                setResult(null)
-                setPage('analyzer')
-              }}
-            />
+            <Suspense fallback={<p>Loading workspace...</p>}>
+              <AdvancedPages
+                page={page}
+                onChoose={(selectedModel) => {
+                  setModel(selectedModel)
+                  setResult(null)
+                  setPage('analyzer')
+                }}
+              />
+            </Suspense>
           )}
         </main>
       </div>
@@ -569,3 +522,4 @@ function App() {
 }
 
 export default App
+

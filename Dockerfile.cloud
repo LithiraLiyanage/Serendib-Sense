@@ -1,0 +1,65 @@
+# ==========================================
+# STAGE 1 - BUILD REACT FRONTEND
+# ==========================================
+
+FROM node:24-bookworm-slim AS frontend-build
+
+WORKDIR /frontend
+
+COPY frontend/package.json frontend/package-lock.json ./
+
+RUN npm ci
+
+COPY frontend/ ./
+
+ENV VITE_API_BASE_URL=""
+
+RUN npm run build
+
+
+# ==========================================
+# STAGE 2 - PYTHON AI BACKEND
+# ==========================================
+
+FROM python:3.13-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PORT=8080
+
+WORKDIR /app
+
+COPY requirements-api.txt requirements-transformer.txt ./
+
+RUN python -m pip install --no-cache-dir \
+    -r requirements-api.txt \
+    -r requirements-transformer.txt \
+    huggingface_hub==2.4.0
+
+
+# APPLICATION FILES
+
+RUN groupadd --system app && \
+    useradd --system --gid app --create-home app
+
+COPY --chown=app:app backend/ backend/
+
+COPY --chown=app:app src/ src/
+
+COPY --chown=app:app reports/final_research_results.json reports/
+
+COPY --from=frontend-build --chown=app:app \
+    /frontend/dist/ /app/frontend/dist/
+
+RUN mkdir -p /app/models && \
+    chown app:app /app/models
+
+USER app
+
+EXPOSE 8080
+
+
+# DOWNLOAD MODELS AND START SERVER
+
+CMD ["sh", "-c", "python -m src.download_models && unset HF_TOKEN && export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 && exec python -m uvicorn backend.cloud_app:app --host 0.0.0.0 --port ${PORT:-8080}"]

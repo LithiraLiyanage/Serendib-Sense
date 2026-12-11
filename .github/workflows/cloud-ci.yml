@@ -1,0 +1,84 @@
+name: Serendib Sense Cloud CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cloud-verification:
+    name: Cloud Container Verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
+      - name: Build Cloud Image
+        run: |
+          docker build \
+            -f Dockerfile.cloud \
+            -t serendib-sense-cloud:ci .
+
+      - name: Start Smoke Test Container
+        if: github.event_name != 'workflow_dispatch'
+        run: |
+          docker run -d \
+            --name serendib-cloud \
+            -p 127.0.0.1:8080:8080 \
+            -e HF_HUB_OFFLINE=1 \
+            -e TRANSFORMERS_OFFLINE=1 \
+            serendib-sense-cloud:ci \
+            python -m uvicorn backend.cloud_app:app \
+            --host 0.0.0.0 --port 8080
+
+      - name: Start Real Model Container
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ -z "$HF_TOKEN" ]; then
+            echo "HF_TOKEN secret is missing."
+            exit 1
+          fi
+
+          docker run -d \
+            --name serendib-cloud \
+            -p 127.0.0.1:8080:8080 \
+            -e HF_TOKEN \
+            serendib-sense-cloud:ci
+
+      - name: Wait for Application
+        run: |
+          for attempt in $(seq 1 90); do
+            if curl -fsS --max-time 4 \
+              http://127.0.0.1:8080/api/health; then
+              echo ""
+              echo "Cloud application is ready."
+              exit 0
+            fi
+            sleep 5
+          done
+
+          echo "Application startup failed."
+          exit 1
+
+      - name: Verify Cloud Frontend and API
+        run: python3 scripts/cloud_smoke_test.py
+
+      - name: Verify Real AI Predictions
+        if: github.event_name == 'workflow_dispatch'
+        run: python3 scripts/cloud_smoke_test.py --real-models
+
+      - name: Container Logs on Failure
+        if: failure()
+        run: docker logs serendib-cloud || true
+
+      - name: Cleanup
+        if: always()
+        run: docker rm -f serendib-cloud || true

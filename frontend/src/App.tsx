@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 
 import type { AdvancedPage } from './AdvancedPages'
+import { AnimatedNumber, DestinationGallery, TravelSlideshow, WorkspaceFooter } from './PremiumTravel'
 
 const AdvancedPages = lazy(() => import('./AdvancedPages'))
 const PerformanceChart = lazy(() => import('./PerformanceChart'))
@@ -96,6 +97,8 @@ function App() {
     'dashboard' | 'analyzer' | AdvancedPage
   >('dashboard')
 
+  const [menuOpen, setMenuOpen] = useState(false)
+
   const [health, setHealth] = useState<Health | null>(null)
   const [report, setReport] = useState<ResearchReport | null>(null)
 
@@ -130,6 +133,10 @@ function App() {
 
     return () => controller.abort()
   }, [])
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [page])
 
   async function analyzeReview() {
     if (!review.trim() || loading) return
@@ -169,32 +176,32 @@ function App() {
 
   return (
     <div className="app-shell">
-      <aside className="sidebar">
+      <header className={`site-header ${menuOpen ? 'nav-open' : ''}`}>
+        <div className="site-header-inner">
         <div className="brand">
-          <div className="brand-icon">
-            <BrainCircuit size={30} />
-          </div>
-          <div>
-            <strong>Serendib<span>Sense</span></strong>
-            <small>TOURISM INTELLIGENCE</small>
-          </div>
+          <button className="brand-home" onClick={() => { setPage('dashboard'); setMenuOpen(false); window.scrollTo(0, 0) }} aria-label="Serendib Sense home">
+            <img src="/brand/mark.png" alt="" />
+            <span className="brand-wordmark">Serendib<em>Sense</em><small>TOURISM INTELLIGENCE</small></span>
+          </button>
+          <button type="button" className="mobile-nav-toggle" aria-expanded={menuOpen} aria-controls="workspace-navigation" onClick={() => setMenuOpen(open => !open)}>{menuOpen ? 'Close ×' : 'Menu ☰'}</button>
         </div>
 
-        <div className="nav-label">WORKSPACE</div>
+        
 
-        <nav>
+        <nav id="workspace-navigation" aria-label="Workspace navigation">
           {([
             { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
             { id: 'analyzer', label: 'AI Analyzer', icon: MessageSquare },
             { id: 'batch', label: 'Batch Analysis', icon: Layers },
             { id: 'explain', label: 'Explainable AI', icon: BrainCircuit },
-            { id: 'research', label: 'Research Lab', icon: BarChart3 },
-            { id: 'models', label: 'Model Management', icon: Cpu },
+            { id: 'research', label: 'Research', icon: BarChart3 },
+            { id: 'models', label: 'Models', icon: Cpu },
           ] as const).map(({ id, label, icon: Icon }) => (
             <button
               key={id}
               className={`nav-item ${page === id ? 'active' : ''}`}
-              onClick={() => setPage(id)}
+              aria-current={page === id ? "page" : undefined}
+              onClick={() => { setPage(id); setMenuOpen(false); window.scrollTo(0, 0) }}
             >
               <Icon size={19} />
               {label}
@@ -203,20 +210,8 @@ function App() {
           ))}
         </nav>
 
-        <div className="sidebar-bottom">
-          <div className="engine-info">
-            <div className="engine-icon">
-              <BrainCircuit size={24} />
-            </div>
-
-            <strong>DistilBERT Engine</strong>
-            <p>Fine-tuned neural language model</p>
-            <span className="engine-tag">NLP Research v1.0</span>
-          </div>
-
-          <p className="copyright">© Serendib Sense AI</p>
         </div>
-      </aside>
+      </header>
 
       <div className="main-shell">
         <header className="topbar">
@@ -236,53 +231,32 @@ function App() {
 
           <div className={`status ${health ? 'online' : 'offline'}`}>
             <span className="status-dot" />
-            {health ? 'API Connected' : 'API Unavailable'}
+            {health ? 'Service connected' : 'Service unavailable'}
           </div>
         </header>
 
-        <main className="main-content">
+        <main className="main-content" id="main-content">
+          <div className="page-enter" key={page}>
           {page === 'dashboard' && (
             <>
-              <section className="hero">
-                <div className="hero-content">
-                  <span className="eyebrow">
-                    <Sparkles size={15} />
-                    AI RESEARCH PLATFORM
-                  </span>
-
-                  <h1>
-                    Discover insights.
-                    <br />
-                    <span>Understand experiences.</span>
-                  </h1>
-
-                  <p>
-                    Transform Sri Lankan tourism reviews into
-                    meaningful insights using machine learning
-                    and natural language processing.
-                  </p>
-
-                  <button
-                    className="primary-button"
-                    onClick={() => setPage('analyzer')}
-                  >
-                    Analyze a review
-                    <ArrowRight size={18} />
-                  </button>
+              <section className="travel-hero">
+                <div className="hero-copy">
+                  <span className="eyebrow">Sri Lanka / Tourism intelligence</span>
+                  <h1>Listen to the<br />traveller's story<span>.</span></h1>
+                  <p>Discover what visitors love, where experiences fall short, and what their feedback reveals about Sri Lankan tourism.</p>
+                  <div className="hero-actions">
+                    <button className="primary-button" onClick={() => setPage('analyzer')}>Analyze a review <ArrowRight size={17} /></button>
+                    <button className="secondary-button" onClick={() => setPage('research')}>Explore research</button>
+                  </div>
+                  <div className="hero-foot"><span /> Built on real reviews · English-language analysis</div>
                 </div>
-
-                <div className="hero-art">
-                  <div className="orbit orbit-one" />
-                  <div className="orbit orbit-two" />
-                  <div className="orbit orbit-three" />
-                  <BrainCircuit size={105} strokeWidth={1.2} />
-                </div>
+                <TravelSlideshow />
               </section>
 
               <div className="section-heading">
                 <div>
-                  <h2>Research overview</h2>
-                  <p>Measured test-set performance</p>
+                  <h2>Research at a glance</h2>
+                  <p>Measured results from the held-out evaluation dataset.</p>
                 </div>
                 <span className="tag">Held-out evaluation</span>
               </div>
@@ -294,7 +268,7 @@ function App() {
                   </div>
                   <span>Test Reviews</span>
                   <strong>
-                    {report?.test_records.toLocaleString() ?? '—'}
+                    <AnimatedNumber value={report?.test_records} />
                   </strong>
                   <small>Held-out dataset</small>
                 </article>
@@ -305,7 +279,7 @@ function App() {
                   </div>
                   <span>Test Accuracy</span>
                   <strong>
-                    {transformer ? percentage(transformer.accuracy) : '—'}
+                    <AnimatedNumber value={transformer ? transformer.accuracy * 100 : undefined} percent />
                   </strong>
                   <small>DistilBERT</small>
                 </article>
@@ -316,7 +290,7 @@ function App() {
                   </div>
                   <span>Macro F1 Score</span>
                   <strong>
-                    {transformer ? percentage(transformer.macro_f1) : '—'}
+                    <AnimatedNumber value={transformer ? transformer.macro_f1 * 100 : undefined} percent />
                   </strong>
                   <small>DistilBERT</small>
                 </article>
@@ -327,12 +301,13 @@ function App() {
                   </div>
                   <span>Evaluated Models</span>
                   <strong>
-                    {report ? Object.keys(report.models).length : '—'}
+                    <AnimatedNumber value={report ? Object.keys(report.models).length : undefined} />
                   </strong>
                   <small>Comparative research</small>
                 </article>
               </section>
 
+              <div className="dashboard-details">
               <section className="panel chart-panel">
                 <div className="panel-heading">
                   <div>
@@ -357,6 +332,25 @@ function App() {
                   Evaluation labels are derived from review ratings.
                 </p>
               </section>
+              <aside className="context-card">
+                <figure className="context-photo">
+                  <img src="/brand/ella.jpg" data-remote="true" loading="lazy" alt="A train crossing Nine Arch Bridge in Ella" onError={(event) => {
+                    const img = event.currentTarget
+                    if (img.dataset.remote === 'true') { img.dataset.remote = 'false'; img.src = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Nine_Arch_Bridge_in_Ella.jpg/1280px-Nine_Arch_Bridge_in_Ella.jpg' }
+                    else img.style.visibility = 'hidden'
+                  }} />
+                  <figcaption><a href="https://commons.wikimedia.org/wiki/File:Nine_Arch_Bridge_in_Ella.jpg" target="_blank" rel="noreferrer">Photo: Dilshan255 · CC BY-SA 4.0</a></figcaption>
+                </figure>
+                <div className="context-copy">
+                  <span className="eyebrow">From insight to action</span>
+                  <h2>Make feedback useful.</h2>
+                  <p>Compare many reviews at once or explore the words that influenced a prediction.</p>
+                  <button onClick={() => setPage('batch')} className="tool-link"><Layers size={18} /> Batch analysis <ArrowRight size={16} /></button>
+                  <button onClick={() => setPage('explain')} className="tool-link"><BrainCircuit size={18} /> Explain a prediction <ArrowRight size={16} /></button>
+                </div>
+              </aside>
+              </div>
+              <DestinationGallery />
             </>
           )}
 
@@ -364,9 +358,9 @@ function App() {
             <>
               <div className="page-heading">
                 <span className="eyebrow">
-                  <Sparkles size={15} /> NATURAL LANGUAGE PROCESSING
+                  Review intelligence
                 </span>
-                <h1>AI Sentiment Analyzer</h1>
+                <h1>Understand a review.</h1>
                 <p>
                   Understand the sentiment behind English tourist reviews.
                 </p>
@@ -490,7 +484,7 @@ function App() {
                     </>
                   ) : (
                     <div className="empty-state">
-                      <BrainCircuit size={58} strokeWidth={1} />
+                      <MessageSquare size={42} strokeWidth={1.4} />
                       <h3>
                         {loading ? 'Processing review...' : 'Ready for analysis'}
                       </h3>
@@ -515,6 +509,8 @@ function App() {
               />
             </Suspense>
           )}
+          </div>
+          <WorkspaceFooter />
         </main>
       </div>
     </div>

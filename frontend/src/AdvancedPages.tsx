@@ -194,7 +194,7 @@ function BatchAnalyzer() {
     <>
       <div className="page-heading">
         <span className="eyebrow">
-          <Layers size={16} /> BULK INTELLIGENCE
+          <Layers size={16} /> Review collections
         </span>
         <h1>Batch Review Analyzer</h1>
         <p>Analyze up to 32 tourism reviews in one request.</p>
@@ -348,7 +348,7 @@ function ExplainabilityLab() {
     <>
       <div className="page-heading">
         <span className="eyebrow">
-          <BrainCircuit size={16} /> INTERPRETABLE MACHINE LEARNING
+          <BrainCircuit size={16} /> Prediction transparency
         </span>
         <h1>Explainable AI</h1>
         <p>Explore the features influencing Logistic Regression predictions.</p>
@@ -467,7 +467,7 @@ function ResearchLab() {
     <>
       <div className="page-heading">
         <span className="eyebrow">
-          <FlaskConical size={16} /> RESEARCH & EXPERIMENTS
+          <FlaskConical size={16} /> Evaluation & methodology
         </span>
         <h1>Research Lab</h1>
         <p>
@@ -590,7 +590,7 @@ function ModelManagement({
     <>
       <div className="page-heading">
         <span className="eyebrow">
-          <Cpu size={16} /> MODEL REGISTRY
+          <Cpu size={16} /> Available models
         </span>
         <h1>Model Management</h1>
         <p>Choose a trained sentiment classification model.</p>

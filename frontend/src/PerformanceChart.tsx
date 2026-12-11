@@ -20,38 +20,43 @@ export default function PerformanceChart({ data }: { data: ChartDatum[] }) {
           margin={{ top: 15, right: 15, left: 0, bottom: 15 }}
         >
           <CartesianGrid
-            stroke="#233638"
+            stroke="#e3e8e4"
             strokeDasharray="3 3"
             vertical={false}
           />
           <XAxis
             dataKey="name"
-            tick={{ fill: '#9bb1b2', fontSize: 11 }}
+            tick={{ fill: '#526a68', fontSize: 11 }}
             axisLine={false}
             tickLine={false}
           />
           <YAxis
             domain={[0, 100]}
-            tick={{ fill: '#9bb1b2', fontSize: 11 }}
+            tick={{ fill: '#526a68', fontSize: 11 }}
             tickFormatter={(value) => `${value}%`}
           />
           <Tooltip
-            cursor={{ fill: '#203637' }}
+            cursor={{ fill: '#edf4f1' }}
             contentStyle={{
-              background: '#132528',
-              border: '1px solid #345457',
-              borderRadius: 10,
+              background: '#ffffff',
+              border: '1px solid #dce6e2',
+              borderRadius: 8,
+              color: "#143c3d",
             }}
           />
           <Legend />
           <Bar
+            isAnimationActive={!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
+            animationDuration={950}
             dataKey="Accuracy"
-            fill="#2dd4bf"
+            fill="#087b7d"
             radius={[6, 6, 0, 0]}
           />
           <Bar
+            isAnimationActive={!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
+            animationDuration={1100}
             dataKey="Macro F1"
-            fill="#818cf8"
+            fill="#d89020"
             radius={[6, 6, 0, 0]}
           />
         </BarChart>
